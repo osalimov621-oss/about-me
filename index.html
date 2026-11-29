@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>odilAura</title>
+<style>
+:root{
+  --bg:#FFF8EC; --card:#fff; --text:#241B3D; --muted:#6B6285;
+  --grape:#6C3BFF; --mint:#12C99B; --sun:#FFC83D; --coral:#FF5D73; --sky:#2DB7FF;
+  --shadow:0 6px 0 rgba(36,27,61,.12);
+}
+:root[data-theme="dark"]{
+  --bg:#150F2A; --card:#231A44; --text:#F5F0FF; --muted:#B3A8D6;
+  --shadow:0 6px 0 rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background .25s,color .25s}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:var(--bg);border-bottom:3px solid var(--grape)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.n1{background:var(--grape)} .n2{background:var(--coral)} .n3{background:var(--mint);color:#06382D}
+#theme{background:var(--sun);color:#3A2A00}
+section{max-width:760px;margin:0 auto;padding:36px 18px}
+h2{font-size:1.7rem;margin-bottom:16px}
+.hero{text-align:center;padding-top:40px}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:block;border:5px solid var(--sun);box-shadow:var(--shadow)}
+h1{font-size:2.6rem;line-height:1.1;background:linear-gradient(90deg,var(--grape),var(--coral),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);margin-top:8px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chip{padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem;color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow);border-top:8px solid var(--c)}
+.card .ico{font-size:2.4rem}
+.card h3{margin:6px 0 4px}
+.card p{color:var(--muted);font-size:.95rem}
+.proj{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.proj .dot{flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);display:grid;place-items:center;font-size:1.4rem}
+.proj h3{margin-bottom:2px}
+footer{text-align:center;color:var(--muted);padding:28px 18px 40px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main menu">
+  <button class="n1" data-go="about">About</button>
+  <button class="n2" data-go="hobbies">Hobbies</button>
+  <button class="n3" data-go="projects">Projects</button>
+  <button id="theme" aria-label="Toggle dark mode">🌙 Dark</button>
+</nav>
+
+<section id="about" class="hero">
+  <svg class="avatar" viewBox="0 0 150 150" role="img" aria-label="odilAura avatar">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C3BFF"/><stop offset=".55" stop-color="#FF5D73"/><stop offset="1" stop-color="#FFC83D"/></linearGradient></defs>
+    <rect width="150" height="150" fill="url(#g)"/>
+    <circle cx="75" cy="62" r="24" fill="#fff" opacity=".95"/>
+    <path d="M30 150c0-30 20-48 45-48s45 18 45 48z" fill="#fff" opacity=".95"/>
+    <circle cx="67" cy="60" r="3.5" fill="#241B3D"/><circle cx="83" cy="60" r="3.5" fill="#241B3D"/>
+    <path d="M66 71q9 8 18 0" stroke="#241B3D" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <h1>odilAura</h1>
+  <p class="tag">Soccer player, Roblox fan, and coder.</p>
+  <div class="chips">
+    <span class="chip" style="background:var(--grape)">⚽ Soccer</span>
+    <span class="chip" style="background:var(--coral)">🎮 Roblox</span>
+    <span class="chip" style="background:#0FA383">💻 Code</span>
+  </div>
+</section>
+
+<section id="hobbies">
+  <h2>Hobbies</h2>
+  <div class="grid">
+    <article class="card" style="--c:var(--mint)"><div class="ico">⚽</div><h3>Soccer</h3><p>Passing, dribbling and scoring with the team.</p></article>
+    <article class="card" style="--c:var(--coral)"><div class="ico">🎮</div><h3>Roblox</h3><p>Exploring worlds and playing with friends.</p></article>
+    <article class="card" style="--c:var(--sky)"><div class="ico">💻</div><h3>Code</h3><p>Building small programs and games.</p></article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <!-- Edit these placeholders with your real projects. -->
+  <article class="card proj" style="--c:var(--sun)"><div class="dot">🕹️</div><div><h3>My first Roblox game</h3><p>A simple obby with checkpoints and a timer.</p></div></article>
+  <article class="card proj" style="--c:var(--grape)"><div class="dot">🌐</div><div><h3>This website</h3><p>My one-page profile, built in a single HTML file.</p></div></article>
+  <article class="card proj" style="--c:var(--mint)"><div class="dot">📊</div><div><h3>Soccer stats tracker</h3><p>A small tool to log goals and assists.</p></div></article>
+</section>
+
+<footer>Made by odilAura</footer>
+
+<script>
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth"})});
+});
+var root=document.documentElement, btn=document.getElementById("theme");
+function setTheme(t){
+  root.setAttribute("data-theme",t);
+  btn.textContent=t==="dark"?"☀️ Light":"🌙 Dark";
+  try{localStorage.setItem("theme",t)}catch(e){}
+}
+var saved=null;
+try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+btn.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark")});
+</script>
+</body>
+</html>
